@@ -8,6 +8,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
 import * as qrcode from 'qrcode';
 import { UrlFullResponseDto } from './dtos/url-full-response.dto';
+import { I18nService } from 'nestjs-i18n';
 
 @Injectable()
 export class UrlService {
@@ -16,7 +17,8 @@ export class UrlService {
     private urlRepository: Repository<Url>,
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
     private configService: ConfigService,
-  ) {}
+    private readonly i18n: I18nService,
+  ) { }
 
   async shorten(
     originalUrl: string,
@@ -55,12 +57,15 @@ export class UrlService {
 
   //génère une image encodée en base64 à partir du texte
   async generateQrCode(alias: string): Promise<string> {
+    const cachedQrCode = await this.cacheManager.get<string>(`qrCode:${alias}`);
+    if (cachedQrCode) return cachedQrCode;
     try {
       return await qrcode.toDataURL(
         `${this.configService.get<string>('FRONTEND')}${alias}`,
       );
     } catch (err) {
-      throw new Error('Erreur lors de la génération du QR Code');
+      const message = this.i18n.t('errors.QRCODE');
+      throw new Error(message);
     }
   }
 }

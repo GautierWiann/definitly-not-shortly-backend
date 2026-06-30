@@ -5,5 +5,6 @@
     "REQUIRED_URL": "URL is required",
     "ALIAS_LENGTH": "Alias must be between 3 and 12 characters",
     "ALIAS_FORMAT": "Alias can only contain letters, numbers, dashes, or underscores",
-    "DOMAIN_NOT_SAFE": "Dangerous URL detected"
+    "DOMAIN_NOT_SAFE": "Dangerous URL detected",
+    "QRCODE": "Error during QR Code creation"
 }

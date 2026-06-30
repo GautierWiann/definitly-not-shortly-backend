@@ -18,8 +18,7 @@ import { plainToInstance } from 'class-transformer';
 import { I18nService } from 'nestjs-i18n';
 
 export const ThrottleLow = () => Throttle({ low: { limit: 10, ttl: 1000 } });
-export const ThrottleMedium = () =>
-  Throttle({ medium: { limit: 20, ttl: 1000 } });
+export const ThrottleMedium = () => Throttle({ medium: { limit: 20, ttl: 1000 } });
 
 @Controller('url')
 @UseInterceptors(ClassSerializerInterceptor)

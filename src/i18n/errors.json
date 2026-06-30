@@ -5,5 +5,6 @@
   "ALIAS_FORMAT": "L'alias ne peut contenir que des lettres, chiffres, tirets ou underscores",
   "ALIAS_TAKEN": "Cet alias est déjà pris.",
   "URL_NOT_FOUND": "L'URL courte n'existe pas",
-  "DOMAIN_NOT_SAFE": "URL dangereuse détectée."
+  "DOMAIN_NOT_SAFE": "URL dangereuse détectée.",  
+  "QRCODE": "Erreur lors de la génération du QR Code"
 }
