@@ -1,0 +1,9 @@
+{
+  "INVALID_URL": "L'URL fournie n'est pas valide",
+  "REQUIRED_URL": "L'URL est requise",
+  "ALIAS_LENGTH": "L'alias doit faire entre 3 et 12 caractères",
+  "ALIAS_FORMAT": "L'alias ne peut contenir que des lettres, chiffres, tirets ou underscores",
+  "ALIAS_TAKEN": "Cet alias est déjà pris.",
+  "URL_NOT_FOUND": "L'URL courte n'existe pas",
+  "DOMAIN_NOT_SAFE": "URL dangereuse détectée."
+}
